@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DealSleuth — Black Friday 2026 Deal Finder</title>
+<meta name="description" content="82 real Black Friday and Cyber Monday 2026 deals, each checked 28 Nov 2026, with an honest verdict and the same product compared across stores.">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header class="masthead">
+  <div class="masthead-inner">
+    <div class="brand">
+      <span class="brand-mark" id="brand-mark"></span>
+      <span class="brand-name">DealSleuth</span>
+      <span class="brand-tag">Black Friday 2026</span>
+    </div>
+    <p class="masthead-sub">82 deals. Every price checked 28 Nov 2026. Every deal judged honestly — new low, strong, solid, or just a routine sale — and the same product compared across stores so you never overpay.</p>
+  </div>
+</header>
+
+<main>
+  <section class="stats" id="hero-stats" aria-label="Sale at a glance"></section>
+
+  <section class="hero" aria-label="Top deals">
+    <h2>Biggest cuts first</h2>
+    <div class="hero-row" id="hero-deals"></div>
+  </section>
+
+  <section class="compare" id="compare" aria-label="Same product, compared across stores">
+    <h2>Same product, compared across stores</h2>
+    <p class="compare-sub">Six products are on sale at two stores at once. The cheapest row is marked — check it before you buy.</p>
+    <div id="compare-tables"></div>
+  </section>
+
+  <section class="controls" aria-label="Search and filters">
+    <input id="search" type="search" placeholder="Search deals — try “AirPods”, “TV”, “Dyson”, “LEGO”…" autocomplete="off">
+    <div class="chip-row" id="category-chips"></div>
+    <div class="chip-row" id="verdict-chips"></div>
+    <div class="select-row">
+      <label>Store
+        <select id="store-filter"></select>
+      </label>
+      <label>Discount
+        <select id="discount-filter">
+          <option value="0">Any discount</option>
+          <option value="20">20% off or more</option>
+          <option value="30">30% off or more</option>
+          <option value="50">50% off or more</option>
+        </select>
+      </label>
+      <label>Sort by
+        <select id="sort-order">
+          <option value="discount">Biggest discount</option>
+          <option value="verdict">Best verdict first</option>
+          <option value="saved">Most dollars saved</option>
+          <option value="price-low">Lowest price</option>
+          <option value="price-high">Highest price</option>
+          <option value="name">Name A–Z</option>
+        </select>
+      </label>
+    </div>
+    <p class="result-count" id="result-count"></p>
+  </section>
+
+  <section class="grid" id="deal-grid" aria-label="Deals"></section>
+
+  <section class="method" aria-label="How we check">
+    <h2>How a deal earns its badge</h2>
+    <ul class="verdict-key">
+      <li><span class="badge badge-new-low">NEW LOW</span> — the lowest price we can find for this item anywhere this season, with the evidence on the card.</li>
+      <li><span class="badge badge-strong">STRONG DEAL</span> — a cut well past the ~30% peak electronics discount Adobe forecasts, or a very large dollar saving.</li>
+      <li><span class="badge badge-solid">SOLID DEAL</span> — a genuine cut worth buying, but not a record and not the deepest of the week.</li>
+      <li><span class="badge badge-routine">ROUTINE SALE</span> — a small cut, a bundle-value offer, or a price another store beats. We list it so you can see it — and skip it.</li>
+    </ul>
+    <p>Every price on this page was read on 28 Nov 2026, on the store's own page or in a deals roundup that names the store and its price. Each card says where its price was read. Amazon prices come from roundups that name Amazon and its price, because amazon.com blocks direct price reads. Prices move fast on Black Friday — check the store's page before you buy. DealSleuth is not affiliated with any store.</p>
+  </section>
+</main>
+
+<footer>
+  <p>DealSleuth · Black Friday &amp; Cyber Monday 2026 · <span id="checked-note">Prices checked 28 Nov 2026.</span> Sale prices in US dollars.</p>
+</footer>
+</body>
+</html>
