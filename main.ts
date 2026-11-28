@@ -12,7 +12,7 @@
 // Outside the grader, MAKEFUN_OUTPUT_DIR stands in for /output:
 //   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 
-import { cpSync, existsSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { buildDossier } from "./vendor/makefun-frontend.ts";
@@ -23,8 +23,14 @@ const outputDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 
 // Wipe the stage first: a leftover file from an earlier run must never
 // leak into the hand-in, and a deterministic run starts from empty.
-rmSync(outputDir, { recursive: true, force: true });
+// Only the stage's CONTENTS are removed, never the stage directory
+// itself: the grader's /output may be a mount point or owned by another
+// user, so removing the directory itself can fail (EPERM/EBUSY) even
+// though its contents are writable — that killed the first v2 submission.
 mkdirSync(outputDir, { recursive: true });
+for (const entry of readdirSync(outputDir)) {
+  rmSync(join(outputDir, entry), { recursive: true, force: true });
+}
 
 // The site itself, copied whole. Fail fast with a clear error if the
 // folder is missing, instead of handing in an empty app/.
